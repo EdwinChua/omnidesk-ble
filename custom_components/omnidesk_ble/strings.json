@@ -48,15 +48,15 @@
         "name": "Preset 3"
       }
     },
-    "select": {
-      "light_mode": {
-        "name": "Light mode",
-        "state": {
-          "Off": "Off",
-          "Static": "Static",
-          "Rotating": "Rotating",
-          "Gradient": "Gradient"
-        }
+    "switch": {
+      "light_static": {
+        "name": "Light static"
+      },
+      "light_rotating": {
+        "name": "Light rotating"
+      },
+      "light_gradient": {
+        "name": "Light gradient"
       }
     }
   }

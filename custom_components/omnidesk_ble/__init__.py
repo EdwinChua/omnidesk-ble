@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 
 from .desk import OmnideskDesk
 
-PLATFORMS = [Platform.BUTTON, Platform.LIGHT, Platform.SELECT, Platform.SENSOR]
+PLATFORMS = [Platform.BUTTON, Platform.LIGHT, Platform.SENSOR, Platform.SWITCH]
 
 type OmnideskConfigEntry = ConfigEntry[OmnideskDesk]
 
