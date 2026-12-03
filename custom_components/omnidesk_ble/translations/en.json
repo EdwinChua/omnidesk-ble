@@ -1,0 +1,29 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the desk to set up.",
+        "data": { "address": "Desk" }
+      },
+      "confirm": {
+        "description": "Set up {name}?"
+      }
+    },
+    "abort": {
+      "already_configured": "This desk is already set up.",
+      "no_devices_found": "No Omnidesk desk found nearby. Close the Omnidesk Life app so the desk is free, then try again."
+    }
+  },
+  "entity": {
+    "sensor": { "height": { "name": "Height" } },
+    "light": { "radiance": { "name": "Light" } },
+    "button": {
+      "move_up": { "name": "Move up" },
+      "move_down": { "name": "Move down" },
+      "stop": { "name": "Stop" },
+      "preset_1": { "name": "Preset 1" },
+      "preset_2": { "name": "Preset 2" }
+    }
+  }
+}

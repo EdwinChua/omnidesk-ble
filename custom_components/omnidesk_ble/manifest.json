@@ -1,0 +1,19 @@
+{
+  "domain": "omnidesk_ble",
+  "name": "Omnidesk (BLE)",
+  "bluetooth": [
+    {
+      "service_uuid": "0000fe60-0000-1000-8000-00805f9b34fb",
+      "connectable": true
+    }
+  ],
+  "codeowners": ["@EdwinChua"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/EdwinChua/omnidesk-ble",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/EdwinChua/omnidesk-ble/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
