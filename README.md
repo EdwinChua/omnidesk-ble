@@ -8,6 +8,7 @@ Unofficial Home Assistant integration for the **Omnidesk Ascent** standing desk,
 |---|---|
 | `sensor.<desk>_height` | Current desk height (cm), pushed live by the desk |
 | `light.<desk>_light` | Radiance controller light: RGB colour, brightness, effects *Static*, *Rotating*, *Gradient* |
+| `select.<desk>_light_mode` | Off / Static / Rotating / Gradient. HomeKit has no light effects, but HomeKit Bridge exposes this as a set of switches |
 | `button.<desk>_move_up` / `_move_down` | Move for about 1 second |
 | `button.<desk>_stop` | Stop moving |
 | `button.<desk>_preset_1` / `_preset_2` / `_preset_3` | Go to memory preset 1 / 2 / 3 |

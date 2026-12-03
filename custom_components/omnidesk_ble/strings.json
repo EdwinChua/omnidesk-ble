@@ -47,6 +47,17 @@
       "preset_3": {
         "name": "Preset 3"
       }
+    },
+    "select": {
+      "light_mode": {
+        "name": "Light mode",
+        "state": {
+          "Off": "Off",
+          "Static": "Static",
+          "Rotating": "Rotating",
+          "Gradient": "Gradient"
+        }
+      }
     }
   }
 }
