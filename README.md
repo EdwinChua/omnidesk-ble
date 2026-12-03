@@ -34,7 +34,7 @@ Frames are Jiecang-style but the header direction is the reverse of the Uplift B
 | Move up / down (repeat ~100 ms while held) | `F2F2 01 00 01 7E` / `F2F2 02 00 02 7E` |
 | Stop | `F2F2 2B 00 2B 7E` |
 | Preset 1 / 2 | `F2F2 05 00 05 7E` / `F2F2 06 00 06 7E` |
-| Preset 3 (standard Jiecang code, being verified) | `F2F2 27 00 27 7E` |
+| Preset 3 | `F2F2 27 00 27 7E` (standard Jiecang code, confirmed on the Ascent) |
 | Light | `F2F2 C0 04 <mode> <R> <G> <B> <chk> 7E`: mode 0 off, 1 static, 2 rotating, 5 gradient |
 | Light state query | `F2F2 C0 00 C0 7E` → `F1F1 C0 04 <mode> <R> <G> <B> …` |
 
