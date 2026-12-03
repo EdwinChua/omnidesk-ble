@@ -16,8 +16,16 @@ from homeassistant.const import CONF_ADDRESS, CONF_NAME
 from .const import DOMAIN, SERVICE_UUID
 
 
+def _name(info: BluetoothServiceInfoBleak) -> str:
+    """Advertised name, or "Omnidesk" if the desk only gave its address."""
+    name = info.name or ""
+    if not name or name.replace("-", ":").upper() == info.address.upper():
+        return "Omnidesk"
+    return name
+
+
 def _title(info: BluetoothServiceInfoBleak) -> str:
-    return f"{info.name or 'Omnidesk'} ({info.address[-5:].replace(':', '')})"
+    return f"{_name(info)} ({info.address[-5:].replace(':', '')})"
 
 
 class OmnideskConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -81,5 +89,5 @@ class OmnideskConfigFlow(ConfigFlow, domain=DOMAIN):
     def _create(self, info: BluetoothServiceInfoBleak) -> ConfigFlowResult:
         return self.async_create_entry(
             title=_title(info),
-            data={CONF_ADDRESS: info.address, CONF_NAME: info.name or "Omnidesk"},
+            data={CONF_ADDRESS: info.address, CONF_NAME: _name(info)},
         )

@@ -10,7 +10,7 @@ Unofficial Home Assistant integration for the **Omnidesk Ascent** standing desk,
 | `light.<desk>_light` | Radiance controller light: RGB colour, brightness, effects *Static*, *Rotating*, *Gradient* |
 | `button.<desk>_move_up` / `_move_down` | Move for about 1 second |
 | `button.<desk>_stop` | Stop moving |
-| `button.<desk>_preset_1` / `_preset_2` | Go to memory preset 1 / 2 |
+| `button.<desk>_preset_1` / `_preset_2` / `_preset_3` | Go to memory preset 1 / 2 / 3 |
 
 ## Install
 
@@ -34,6 +34,7 @@ Frames are Jiecang-style but the header direction is the reverse of the Uplift B
 | Move up / down (repeat ~100 ms while held) | `F2F2 01 00 01 7E` / `F2F2 02 00 02 7E` |
 | Stop | `F2F2 2B 00 2B 7E` |
 | Preset 1 / 2 | `F2F2 05 00 05 7E` / `F2F2 06 00 06 7E` |
+| Preset 3 (standard Jiecang code, being verified) | `F2F2 27 00 27 7E` |
 | Light | `F2F2 C0 04 <mode> <R> <G> <B> <chk> 7E`: mode 0 off, 1 static, 2 rotating, 5 gradient |
 | Light state query | `F2F2 C0 00 C0 7E` → `F1F1 C0 04 <mode> <R> <G> <B> …` |
 

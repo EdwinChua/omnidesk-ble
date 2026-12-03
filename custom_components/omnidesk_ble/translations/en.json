@@ -4,7 +4,9 @@
     "step": {
       "user": {
         "description": "Choose the desk to set up.",
-        "data": { "address": "Desk" }
+        "data": {
+          "address": "Desk"
+        }
       },
       "confirm": {
         "description": "Set up {name}?"
@@ -16,14 +18,35 @@
     }
   },
   "entity": {
-    "sensor": { "height": { "name": "Height" } },
-    "light": { "radiance": { "name": "Light" } },
+    "sensor": {
+      "height": {
+        "name": "Height"
+      }
+    },
+    "light": {
+      "radiance": {
+        "name": "Light"
+      }
+    },
     "button": {
-      "move_up": { "name": "Move up" },
-      "move_down": { "name": "Move down" },
-      "stop": { "name": "Stop" },
-      "preset_1": { "name": "Preset 1" },
-      "preset_2": { "name": "Preset 2" }
+      "move_up": {
+        "name": "Move up"
+      },
+      "move_down": {
+        "name": "Move down"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "preset_1": {
+        "name": "Preset 1"
+      },
+      "preset_2": {
+        "name": "Preset 2"
+      },
+      "preset_3": {
+        "name": "Preset 3"
+      }
     }
   }
 }

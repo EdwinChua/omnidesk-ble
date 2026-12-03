@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import OmnideskConfigEntry
-from .const import CMD_PRESET_1, CMD_PRESET_2, NUDGE_SECONDS
+from .const import CMD_PRESET_1, CMD_PRESET_2, CMD_PRESET_3, NUDGE_SECONDS
 from .desk import OmnideskDesk
 from .entity import OmnideskEntity
 
@@ -50,6 +50,12 @@ BUTTONS = (
         translation_key="preset_2",
         icon="mdi:numeric-2-box",
         press=lambda d: d.async_send(CMD_PRESET_2),
+    ),
+    OmnideskButtonDescription(
+        key="preset_3",
+        translation_key="preset_3",
+        icon="mdi:numeric-3-box",
+        press=lambda d: d.async_send(CMD_PRESET_3),
     ),
 )
 
