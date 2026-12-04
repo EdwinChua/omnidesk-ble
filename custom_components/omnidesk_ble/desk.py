@@ -35,6 +35,8 @@ from .protocol import Frame, FrameParser, build_frame
 _LOGGER = logging.getLogger(__name__)
 
 RECONNECT_DELAYS = (5, 10, 30, 60, 120)
+# Seeing the desk advertise starts a reconnect at once, but no more often than this.
+ADVERT_RETRY_MIN_INTERVAL = 10
 
 
 class OmnideskDesk:
@@ -57,6 +59,9 @@ class OmnideskDesk:
         self._move_task: asyncio.Task | None = None
         self._closing = False
         self._attempt = 0
+        self._reconnect_waiting = False
+        self._last_attempt: float | None = None
+        self._unsub_advert: Callable[[], None] | None = None
 
     # ----- listeners -------------------------------------------------
 
@@ -88,10 +93,21 @@ class OmnideskDesk:
     async def async_start(self) -> None:
         """Connect in the background; keep retrying if it fails."""
         self._closing = False
+        # Reconnect as soon as any adapter or proxy hears the desk advertise,
+        # instead of waiting for the next timed retry.
+        self._unsub_advert = bluetooth.async_register_callback(
+            self.hass,
+            self._on_advertisement,
+            bluetooth.BluetoothCallbackMatcher(address=self.address, connectable=True),
+            bluetooth.BluetoothScanningMode.PASSIVE,
+        )
         self._schedule_reconnect(immediate=True)
 
     async def async_stop(self) -> None:
         self._closing = True
+        if self._unsub_advert is not None:
+            self._unsub_advert()
+            self._unsub_advert = None
         for task in (self._reconnect_task, self._move_task):
             if task and not task.done():
                 task.cancel()
@@ -114,9 +130,38 @@ class OmnideskDesk:
             self._reconnect(delay), f"omnidesk_ble reconnect {self.address}"
         )
 
+    @callback
+    def _on_advertisement(
+        self,
+        _service_info: bluetooth.BluetoothServiceInfoBleak,
+        _change: bluetooth.BluetoothChange,
+    ) -> None:
+        """The desk was heard: if disconnected, retry now instead of later."""
+        if self._closing or self.connected:
+            return
+        if self._reconnect_task and not self._reconnect_task.done():
+            if not self._reconnect_waiting:
+                return  # a connection attempt is already running
+        now = self.hass.loop.time()
+        if (
+            self._last_attempt is not None
+            and now - self._last_attempt < ADVERT_RETRY_MIN_INTERVAL
+        ):
+            return
+        if self._reconnect_task and not self._reconnect_task.done():
+            self._reconnect_task.cancel()
+        self._reconnect_task = None
+        _LOGGER.debug("%s advertised, reconnecting now", self.address)
+        self._schedule_reconnect(immediate=True)
+
     async def _reconnect(self, delay: float) -> None:
         if delay:
-            await asyncio.sleep(delay)
+            self._reconnect_waiting = True
+            try:
+                await asyncio.sleep(delay)
+            finally:
+                self._reconnect_waiting = False
+        self._last_attempt = self.hass.loop.time()
         try:
             await self._ensure_connected()
         except (BleakError, TimeoutError, asyncio.TimeoutError) as err:
